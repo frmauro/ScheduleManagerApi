@@ -149,6 +149,7 @@ A violação (SQLSTATE `23P01`) é traduzida pela Infrastructure para `SlotUnava
 | `Microsoft.AspNetCore.OpenApi` | Api | Documento OpenAPI (Constituição) |
 | ~~`Microsoft.Extensions.Identity.Core`~~ | — | **Não instalado**: `PasswordHasher<T>` já vem no shared framework `Microsoft.AspNetCore.App` (o restore acusa a referência explícita como redundante — NU1510) |
 | `Swashbuckle.AspNetCore.SwaggerUI` | Api | UI interativa Swagger exigida (R-08) |
+| `Microsoft.Bcl.Cryptography` 10.0.16 (fixação de transitiva) | Infrastructure/Api | **Não é dependência nova**: já entrava via `JwtBearer` → `Microsoft.IdentityModel.Tokens` 8.19.2, na versão 10.0.2. Fixada em 2026-12-22 na versão corrigida do GHSA-jhxf-6qff-p2jg / CVE-2026-128145 (negação de serviço por JSON/CBOR forjado, CVSS 7,5), que o NuGet Audit acusava como NU1903 e que quebrava o build (`TreatWarningsAsErrors`). Atualizar o `JwtBearer` para 10.0.16 não resolvia. Usa `CentralPackageTransitivePinningEnabled`; a fixação pode sair quando o `IdentityModel` trouxer a versão corrigida |
 | `xunit.v3`, `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk`, `NSubstitute`, `Microsoft.Extensions.TimeProvider.Testing` | Testes | Testes unitários (R-14). `FluentValidation.TestHelper` vem no próprio pacote FluentValidation |
 | `Microsoft.AspNetCore.Mvc.Testing` | Testes | Testes de integração com o pipeline HTTP real (R-14) |
 | ~~`Testcontainers.PostgreSql`~~ | — | **Não instalado** (sem Docker no ambiente) — ver desvio em R-14 |
